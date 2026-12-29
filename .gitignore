@@ -1,0 +1,23 @@
+# Dependencies & builds
+node_modules/
+frontend/node_modules/
+frontend/dist/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local SQLite database & runtime files (auto-initialized on startup)
+*.db
+*.db-wal
+*.db-shm
+backend/uploads/
+
+# OS / IDE junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Note: backend/.env.example IS intentionally tracked!
