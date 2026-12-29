@@ -14,12 +14,18 @@ class Base(DeclarativeBase):
 
 settings = get_settings()
 
+database_url = settings.DATABASE_URL
+if database_url.startswith("postgres://"):
+    database_url = database_url.replace("postgres://", "postgresql+psycopg://", 1)
+elif database_url.startswith("postgresql://") and "+psycopg" not in database_url:
+    database_url = database_url.replace("postgresql://", "postgresql+psycopg://", 1)
+
 connect_args: dict[str, object] = {}
 if settings.is_sqlite:
     connect_args["check_same_thread"] = False
 
 engine = create_engine(
-    settings.DATABASE_URL,
+    database_url,
     connect_args=connect_args,
     pool_pre_ping=not settings.is_sqlite,
     future=True,
